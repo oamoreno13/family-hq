@@ -930,7 +930,7 @@ async function buscar(q) {
 /* ======================= INGRESO ======================= */
 let SEG = 'gasto';
 const I = { quien: ['Omar', 'Gina'].includes(leeLocal('iQuien', '')) ? leeLocal('iQuien', '') : 'Omar', fecha: 'hoy', tipo: 'Fijo' };
-const TIPOS = ['Fijo', 'Extra', 'Venta casa', 'Fondo de ahorro', 'Devolución SAT', 'Aguinaldo / PTU'];
+const TIPOS = ['Fijo', 'Extra', 'Fondo de ahorro', 'Devolución SAT', 'Aguinaldo / PTU']; // 5 dic 2026: la casa vendida ya terminó de pagarse
 const TIPO_DESTINO = {
   'Fijo': 'Sueldo o cobro normal. Entra al reparto y cuenta para el promedio semanal.',
   'Extra': 'Entra al reparto como todo ingreso. No cuenta para el promedio semanal.',
@@ -1340,7 +1340,7 @@ let estado = cacheGet('estado');
 async function cargarEstado() { try { estado = await run('getEstado'); cacheSet('estado', estado); pintarEstado(); } catch (e) {} }
 function pintarEstado() {
   const el = document.getElementById('respaldoTxt');
-  if (el) el.textContent = (estado && estado.respaldo ? ` Respaldo automático: ${fDia(estado.respaldo)}.` : '') + ' · v17';
+  if (el) el.textContent = (estado && estado.respaldo ? ` Respaldo automático: ${fDia(estado.respaldo)}.` : '') + ' · v18';
 }
 
 /* ======================= PANTALLA COMPLETA ======================= */
